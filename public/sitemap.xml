@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://maliba.sn/</loc>
+    <lastmod>2026-05-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://maliba.sn/flash-sales</loc>
+    <lastmod>2026-05-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://maliba.sn/shops</loc>
+    <lastmod>2026-05-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://maliba.sn/faq</loc>
+    <lastmod>2026-05-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://maliba.sn/help</loc>
+    <lastmod>2026-05-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <!-- Catégories -->
+  <url><loc>https://maliba.sn/products?category=Mode</loc><lastmod>2026-05-24</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://maliba.sn/products?category=Téléphones</loc><lastmod>2026-05-24</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://maliba.sn/products?category=Informatique</loc><lastmod>2026-05-24</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://maliba.sn/products?category=Électroménager</loc><lastmod>2026-05-24</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://maliba.sn/products?category=Maison</loc><lastmod>2026-05-24</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://maliba.sn/products?category=Beauté</loc><lastmod>2026-05-24</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://maliba.sn/products?category=Alimentation</loc><lastmod>2026-05-24</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://maliba.sn/products?category=Bébé</loc><lastmod>2026-05-24</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://maliba.sn/products?category=Sports</loc><lastmod>2026-05-24</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://maliba.sn/products?category=Auto</loc><lastmod>2026-05-24</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://maliba.sn/products?category=Bricolage</loc><lastmod>2026-05-24</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://maliba.sn/products?category=Montres</loc><lastmod>2026-05-24</lastmod><changefreq>weekly</changefreq></url>
+</urlset>

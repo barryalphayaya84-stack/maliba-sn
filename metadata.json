@@ -1,0 +1,11 @@
+{
+  "name": "MARKTEPLACE MALIBA version 3.1 SN FINAL ",
+  "description": "Plateforme e-commerce leader au Sénégal avec recherche visuelle et vocale intelligente.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

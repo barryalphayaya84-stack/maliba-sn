@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>MALIBA Sénégal - E-commerce | Marketplace en ligne</title>
+    <meta name="description" content="MALIBA Marketplace - Achetez et vendez en ligne au Sénégal. Électronique, mode, maison et plus. Livraison rapide, paiement sécurisé via Wave et Orange Money." />
+    <meta name="keywords" content="marketplace sénégal, acheter en ligne dakar, vendre en ligne, e-commerce sénégal, wave payment, orange money" />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="MALIBA Marketplace" />
+
+    <!-- Sécurité HTTP — SEC-05 CONF-01 -->
+    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN" />
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(self)" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co wss://* ws://* https://api.wave.com https://api.orange-money.com; frame-ancestors 'none';" />
+
+    <!-- Open Graph — SEO-01 -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="MALIBA Marketplace - E-commerce Sénégal" />
+    <meta property="og:description" content="Achetez et vendez en ligne au Sénégal. Livraison rapide, paiement sécurisé." />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:url" content="https://maliba.sn" />
+    <meta property="og:locale" content="fr_SN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MALIBA Marketplace" />
+    <meta name="twitter:description" content="Marketplace en ligne au Sénégal" />
+    
+    <!-- Pré-connexion aux domaines critiques -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://eooxfudyhhimmzxqdaur.supabase.co">
+    
+    <!-- Polices -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- WebSocket Exception Safeguard -->
+    <script>
+      (function() {
+        try {
+          if (typeof window !== 'undefined') {
+            const OriginalWebSocket = window.WebSocket;
+            if (OriginalWebSocket) {
+              const SafeWebSocket = function(url, protocols) {
+                try {
+                  return new OriginalWebSocket(url, protocols);
+                } catch (err) {
+                  console.warn("[MALIBA WS-SAFEGUARD] WebSocket creation blocked/failed. Using safe mock:", err);
+                  
+                  const mockWS = Object.create(SafeWebSocket.prototype);
+                  Object.assign(mockWS, {
+                    url: url,
+                    readyState: 3, // CLOSED state
+                    binaryType: 'blob',
+                    bufferedAmount: 0,
+                    extensions: '',
+                    protocol: '',
+                    onopen: null,
+                    onclose: null,
+                    onerror: null,
+                    onmessage: null,
+                    close: function() {},
+                    send: function() {},
+                    addEventListener: function(type, listener) {
+                      this['on' + type] = listener;
+                    },
+                    removeEventListener: function() {},
+                    dispatchEvent: function() { return true; }
+                  });
+                  
+                  // Asynchronously trigger onerror and onclose event so that listeners are attached first
+                  setTimeout(function() {
+                    try {
+                      if (typeof mockWS.onerror === 'function') {
+                        mockWS.onerror({ message: err.message || "WebSocket security restriction" });
+                      }
+                      if (typeof mockWS.onclose === 'function') {
+                        mockWS.onclose({ code: 1006, reason: err.message || "WebSocket security restriction", wasClean: false });
+                      }
+                    } catch (e) {}
+                  }, 50);
+                  
+                  return mockWS;
+                }
+              };
+              SafeWebSocket.prototype = OriginalWebSocket.prototype;
+              window.WebSocket = SafeWebSocket;
+            }
+          }
+        } catch (globalErr) {
+          console.error("[MALIBA WS-SAFEGUARD] Failed to initialize WebSocket safeguard:", globalErr);
+        }
+      })();
+    </script>
+    
+    <!-- Tailwind CSS (CDN conservé pour compatibilité immédiate avec votre config existante) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              primary: '#00b4ff',
+              secondary: '#000000',
+              accent: '#ffcc00',
+              dark: '#0a0a0a',
+              'dark-lighter': '#171717',
+              light: '#f8f9fa'
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              display: ['Poppins', 'sans-serif'],
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.2s ease-out',
+              'slide-in-left': 'slideInLeft 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+              'slide-in-right': 'slideInRight 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+              'pop': 'pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+              'cart-bounce': 'cartBounce 0.5s ease-in-out',
+            },
+            keyframes: {
+              fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+              slideInLeft: { '0%': { transform: 'translateX(-100%)' }, '100%': { transform: 'translateX(0)' } },
+              slideInRight: { '0%': { transform: 'translateX(100%)' }, '100%': { transform: 'translateX(0)' } },
+              pop: { '0%': { transform: 'scale(1)' }, '50%': { transform: 'scale(1.4)' }, '100%': { transform: 'scale(1)' } },
+              cartBounce: { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-5px)' } }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+        html { color-scheme: light; scroll-behavior: smooth; }
+        html.dark { color-scheme: dark; background-color: #0a0a0a; }
+        html, body { overflow-x: clip; width: 100%; position: relative; }
+        body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; touch-action: manipulation; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', sans-serif; }
+        
+        /* Modernized Selection style */
+        ::selection { background-color: rgba(0, 180, 255, 0.15); color: #0088cc; }
+        .dark ::selection { background-color: rgba(0, 180, 255, 0.25); color: #ffffff; }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        
+        /* Ultra-refined light/dark scrollbars */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f8f9fa; }
+        ::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 9999px; border: 2.5px solid #f8f9fa; transition: background-color 0.2s ease; }
+        ::-webkit-scrollbar-thumb:hover { background: #00b4ff; }
+        
+        .dark ::-webkit-scrollbar-track { background: #0a0a0a; }
+        .dark ::-webkit-scrollbar-thumb { background: #262626; border-radius: 9999px; border: 2.5px solid #0a0a0a; }
+        .dark ::-webkit-scrollbar-thumb:hover { background: #00b4ff; }
+
+        img { content-visibility: auto; image-rendering: -webkit-optimize-contrast; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(0, 180, 255, 0.2); border-radius: 10px; }
+        .dark .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(0, 180, 255, 0.3); }
+
+        /* Dark mode soft focus adjustments */
+        .dark input:focus, .dark textarea:focus, .dark select:focus {
+          border-color: #00b4ff !important;
+          box-shadow: 0 0 0 3px rgba(0, 180, 255, 0.15) !important;
+        }
+
+        /* Image and media refinement in dark mode */
+        .dark img {
+          filter: brightness(.95) contrast(1.02);
+        }
+        
+        .watermark-maliba-bg {
+          position: relative;
+          z-index: 1;
+        }
+        .watermark-maliba-bg::before {
+          content: 'MALIBA MALIBA MALIBA MALIBA MALIBA MALIBA MALIBA MALIBA MALIBA MALIBA';
+          position: absolute;
+          top: 0; left: 0; width: 100%; height: 100%;
+          display: block; font-size: 5rem; font-weight: 900;
+          color: rgba(0, 180, 255, 0.02);
+          pointer-events: none; z-index: -1;
+          transform: rotate(-15deg); overflow: hidden;
+          line-height: 1.5; text-align: center; white-space: wrap; padding-top: 50px;
+        }
+        .dark .watermark-maliba-bg::before { color: rgba(255, 255, 255, 0.015); }
+
+        @keyframes progress-shine {
+          0% { background-position: 0 0; }
+          100% { background-position: 40px 0; }
+        }
+
+        .animate-spin-slow {
+          animation: spin 8s linear infinite;
+        }
+
+        @keyframes spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+
+        .active-users-pulse {
+          animation: active-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes active-pulse {
+          0%, 100% { opacity: 1; transform: scale(1); }
+          50% { opacity: 0.7; transform: scale(1.05); }
+        }
+
+        .description-fluid { line-height: 2; font-size: 1.1rem; letter-spacing: -0.01em; word-wrap: break-word; }
+        .description-fluid p { margin-bottom: 2rem; }
+        .description-fluid img, .description-fluid video {
+            max-width: 100% !important; height: auto !important; display: block !important;
+            margin: 2.5rem auto !important; border-radius: 2rem; pointer-events: none; user-select: none;
+        }
+        
+        div#root:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) {
+          height: 38px;
+          width: 283px;
+        }
+
+        div#root:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) {
+          box-shadow: none !important;
+          animation: none !important;
+          transform: none !important;
+          transition: none !important;
+          filter: none !important;
+        }
+
+        div#root:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) {
+          transform: scale(0.85) !important;
+          transform-origin: center center !important;
+        }
+
+        @media (min-width: 1024px) {
+          div#root:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(7) {
+            display: none !important;
+          }
+        }
+    </style>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-white md:bg-[#f8f9fa] text-gray-900 antialiased dark:bg-dark dark:text-gray-100 transition-colors duration-300">
+    <div id="root"></div>
+    <!-- Point d'entrée Vite -->
+    <script type="module" src="/main.tsx"></script>
+</body>
+</html>

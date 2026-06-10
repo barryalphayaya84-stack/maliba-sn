@@ -1,0 +1,1 @@
+// Ce fichier a été supprimé car l'interface Admin est gérée sur un dépôt externe.
